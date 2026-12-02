@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #0A0A0A;
+  --color-charcoal: #121212;
+  --color-charcoal-elevated: #181818;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E8CA64;
+  --color-gold-dark: #9D7E1E;
+  --color-cream: #F5E9D0;
+  --color-champagne: #BBAE95;
+}
+
+@layer base {
+  html {
+    background-color: #0A0A0A;
+    color: #F5E9D0;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+.gold-glow-btn {
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+.gold-glow-btn:hover {
+  box-shadow: 0 0 32px rgba(212, 175, 55, 0.42);
+}
+
+.gold-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.gold-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 12px 36px -12px rgba(212, 175, 55, 0.16);
+}
+
+/* Dark custom calendar/select controls */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(84%) sepia(33%) saturate(679%) hue-rotate(3deg) brightness(91%) contrast(88%);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
